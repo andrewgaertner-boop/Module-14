@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculations – Module 14</title>
+  <link rel="stylesheet" href="/static/css/auth.css">
+  <link rel="stylesheet" href="/static/css/calculations.css">
+</head>
+<body class="calc-page">
+  <div class="calc-shell">
+    <header class="calc-header">
+      <h1>Calculations</h1>
+      <div class="header-actions">
+        <span id="user-label" class="user-label"></span>
+        <button type="button" id="logout-btn" class="btn-text">Log out</button>
+      </div>
+    </header>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <section class="panel">
+      <h2 id="form-title">Add</h2>
+      <form id="calc-form" novalidate>
+        <input type="hidden" id="calc-id" value="">
+        <div class="form-row">
+          <div class="field">
+            <label for="operation">Operation</label>
+            <select id="operation" name="operation" required>
+              <option value="add">Add</option>
+              <option value="subtract">Subtract</option>
+              <option value="multiply">Multiply</option>
+              <option value="divide">Divide</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="operand-a">A</label>
+            <input type="number" id="operand-a" name="a" step="any" required>
+          </div>
+          <div class="field">
+            <label for="operand-b">B</label>
+            <input type="number" id="operand-b" name="b" step="any" required>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="calc-submit">Add</button>
+          <button type="button" id="cancel-edit" class="btn-secondary" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Browse</h2>
+      <div class="table-wrap">
+        <table id="calc-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Op</th>
+              <th>A</th>
+              <th>B</th>
+              <th>Result</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="calc-tbody">
+            <tr><td colspan="6" class="empty">No calculations yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="detail-panel" hidden>
+      <h2>Read</h2>
+      <dl id="calc-detail" class="detail-list"></dl>
+    </section>
+  </div>
+
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/calculations.js"></script>
+</body>
+</html>

@@ -12,7 +12,7 @@ env:
 jobs:
   test:
     name: Unit, Integration & Playwright E2E
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     services:
       postgres:
@@ -63,7 +63,19 @@ jobs:
         run: pytest tests/integration -v -m integration --cov=app --cov-append --cov-report=term-missing --cov-report=xml
 
       - name: Install Playwright browsers
-        run: playwright install --with-deps chromium
+        run: |
+          # Pin runner to ubuntu-24.04; install browser + OS deps used by Chromium.
+          playwright install chromium
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libatspi2.0-0 \
+            libx11-6 libx11-xcb1 libxcb1 libxext6 || \
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libgbm1 libasound2 libpango-1.0-0 libcairo2 libatspi2.0-0
 
       - name: Start API server for E2E
         run: |
@@ -104,7 +116,7 @@ jobs:
   build-scan-deploy:
     name: Build, Scan & Push Docker Image
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     steps:
